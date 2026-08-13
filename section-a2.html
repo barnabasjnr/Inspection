@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A2 - Academic Particulars</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <div class="container header-content">
+
+        <img
+            src="../ucc-logo.png"
+            alt="University of Cape Coast Logo"
+            class="ucc-logo"
+        >
+
+        <div class="header-text">
+            <p>
+                Department of Data Science and Economic Policy
+                 <br><small>Centre for Data Archiving,Management,Analysis 
+                    and Advocacy. (C-DAMAA)</small>
+            </p>
+        </div>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <div class="application-header">
+        <span>SECTION A</span>
+        <h2>APPLICANT DETAILS</h2>
+        <p>Academic particulars</p>
+    </div>
+
+    <nav class="section-progress" aria-label="Section A navigation">
+
+    <a href="section-a1.html" class="progress-step">
+        <span class="progress-label">A1</span>
+        <span class="progress-circle"></span>
+    </a>
+
+    <a href="section-a2.html" class="progress-step">
+        <span class="progress-label">A2</span>
+        <span class="progress-circle"></span>
+    </a>
+
+    <a href="section-a3.html" class="progress-step">
+        <span class="progress-label">A3</span>
+        <span class="progress-circle"></span>
+    </a>
+
+</nav>
+
+    <form class="form-container" data-next="section-a3.html">
+
+        <h2>A2. Academic Particulars</h2>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="studentId">
+                    Student identification number
+                    <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="studentId"
+                    name="studentId"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+    <label for="college">
+        College <span class="required">*</span>
+    </label>
+
+    <select id="college" name="college" required>
+        <option value="">Select College</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label for="faculty">
+        Faculty / School <span class="required">*</span>
+    </label>
+
+    <select id="faculty" name="faculty" required>
+        <option value="">Select Faculty / School</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label for="department">
+        Department <span class="required">*</span>
+    </label>
+
+    <select id="department" name="department" required>
+        <option value="">Select Department</option>
+    </select>
+</div>
+
+<script>
+
+const uccData = {
+
+    "College of Humanities and Legal Studies": {
+
+        "Faculty of Arts": [
+            "Classics and Philosophy",
+            "Communication Studies",
+            "English",
+            "French",
+            "Ghanaian Languages and Linguistics",
+            "History and Diplomacy",
+            "Information Science",
+            "Music and Dance",
+            "Religion and Human Values",
+            "Theatre and Film Studies"
+        ],
+
+        "Faculty of Social Sciences": [
+            "Geography and Regional Planning",
+            "Hospitality and Tourism Management",
+            "Population and Health",
+            "Sociology and Anthropology",
+            "Institute for Oil and Gas Studies"
+        ],
+
+        "School of Development Studies": [
+            "Environment, Governance and Sustainable Development",
+            "Integrated Development Studies",
+            "Labour and Human Resource Studies",
+            "Peace Studies"
+        ],
+
+        "School of Business": [
+            "Accounting",
+            "Finance",
+            "Human Resource Management",
+            "Management",
+            "Marketing and Supply Chain Management"
+        ],
+
+        "School of Economics": [
+            "Applied Economics",
+            "Data Science and Economic Policy",
+            "Economic Studies"
+        ]
+    },
+
+    "College of Agriculture and Natural Sciences": {
+
+        "School of Agriculture": [
+            "Agri-Food Systems and Technology",
+            "Agricultural Economics and Extension",
+            "Animal Science",
+            "Crop Science",
+            "Soil Science"
+        ],
+
+        "School of Biological Sciences": [
+            "Biochemistry",
+            "Conservation Biology and Entomology",
+            "Environmental Science",
+            "Fisheries and Aquatic Sciences",
+            "Forensic Sciences",
+            "Molecular Biology and Biotechnology"
+        ],
+
+        "School of Physical Sciences": [
+            "Chemistry",
+            "Computer Science and Information Technology",
+            "Industrial Chemistry",
+            "Laboratory Technology",
+            "Mathematics",
+            "Physics",
+            "Statistics"
+        ]
+    },
+
+    "College of Education Studies": {
+
+        "Faculty of Educational Foundations": [
+            "Basic Education",
+            "Education and Psychology",
+            "Guidance and Counselling"
+        ],
+
+        "Faculty of Humanities and Social Sciences Education": [
+            "Arts Education",
+            "Business and Social Sciences Education"
+        ],
+
+        "Faculty of Science and Technology Education": [
+            "Health, Physical Education and Recreation",
+            "Mathematics and ICT Education",
+            "Science Education",
+            "Vocational and Technical Education"
+        ],
+
+        "School of Educational Development and Outreach": [
+            "Institute of Education",
+            "Centre for Teaching Support"
+        ]
+    },
+
+    "College of Health and Allied Sciences": {
+
+        "School of Allied Health Sciences": [
+            "Biomedical Sciences",
+            "Optometry and Vision Sciences",
+            "Physician Assistant Studies"
+        ],
+
+        "School of Medical Sciences": [
+            "Anatomy",
+            "Medical Biochemistry",
+            "Medical Education",
+            "Microbiology and Immunology",
+            "Nutrition and Dietetics"
+        ],
+
+        "School of Nursing and Midwifery": [
+            "Adult Nursing",
+            "Maternal and Child Health",
+            "Mental Health"
+        ],
+
+        "School of Pharmacy and Pharmaceutical Science": [
+            "Pharmacotherapeutics and Pharmacy Practice"
+        ]
+    },
+
+    "College of Distance Education": {
+
+        "School of Distance Education": [
+            "CoDE Business Studies",
+            "CoDE Education"
+        ]
+    }
+
+};
+
+const college = document.getElementById("college");
+const faculty = document.getElementById("faculty");
+const department = document.getElementById("department");
+
+Object.keys(uccData).forEach(function(collegeName){
+
+    const option = document.createElement("option");
+
+    option.value = collegeName;
+    option.textContent = collegeName;
+
+    college.appendChild(option);
+
+});
+
+college.addEventListener("change", function(){
+
+    faculty.innerHTML =
+        '<option value="">Select Faculty / School</option>';
+
+    department.innerHTML =
+        '<option value="">Select Department</option>';
+
+    const faculties = uccData[this.value];
+
+    for(const facultyName in faculties){
+
+        const option = document.createElement("option");
+
+        option.value = facultyName;
+        option.textContent = facultyName;
+
+        faculty.appendChild(option);
+    }
+});
+
+faculty.addEventListener("change", function(){
+
+    department.innerHTML =
+        '<option value="">Select Department</option>';
+
+    const departments =
+        uccData[college.value][this.value];
+
+    departments.forEach(function(dept){
+
+        const option = document.createElement("option");
+
+        option.value = dept;
+        option.textContent = dept;
+
+        department.appendChild(option);
+    });
+
+});
+
+</script>
+            <div class="form-group full">
+
+                <label>Degree</label>
+
+                <div class="checkbox-group">
+
+                    <label class="checkbox-item">
+                        <input
+                            type="radio"
+                            name="degree"
+                            value="MA / MSc / MBA / LLM"
+                        >
+                        MA / MSc / MBA / LLM 
+                    </label>
+
+                    <label class="checkbox-item">
+                        <input
+                            type="radio"
+                            name="degree"
+                            value="MPhil"
+                        >
+                        MPhil / Mcom
+                    </label>
+
+                    <label class="checkbox-item">
+                        <input
+                            type="radio"
+                            name="degree"
+                            value="PhD"
+                        >
+                        PhD
+                    </label>
+
+                    <label class="checkbox-item">
+                        <input
+                            type="radio"
+                            name="degree"
+                            value="Postdoctoral"
+                        >
+                        Postdoctoral
+                    </label>
+                
+                </div>
+
+            </div>
+
+
+           
+
+
+            <div class="form-group">
+                <label for="yearOfStudy">
+                    Year of study
+                    <div class="form-group">
+            <select id="yearOfStudy" name="yearOfStudy" required>
+                <option value="">Select</option>
+                <option>First</option>
+                <option>Second</option>
+                <option>Third</option>
+                <option>Fourth</option>
+                <span class="required">*</span>
+            </select>
+        </div>
+                </label>
+
+            </div>
+
+
+            <div class="form-group">
+                <label for="registrationDate">
+                    Month/year of registration
+                </label>
+
+                <input
+                    type="month"
+                    id="registrationDate"
+                    name="registrationDate"
+                    required
+                >
+            </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-navigation">
+
+            <a
+                href="section-a1.html"
+                class="btn btn-secondary"
+            >
+                ← Previous
+            </a>
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Save & Continue →
+            </button>
+
+        </div>
+
+    </form>
+
+</main>
+
+<footer>
+    <div class="container">
+        UNIVERSITY OF CAPE COAST
+    </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+    const currentPage = window.location.pathname
+        .split("/")
+        .pop()
+        .toLowerCase();
+
+    const progressSteps = document.querySelectorAll(".progress-step");
+
+    progressSteps.forEach(function(step) {
+
+        const linkPage = step
+            .getAttribute("href")
+            .split("/")
+            .pop()
+            .toLowerCase();
+
+        if (linkPage === currentPage) {
+            step.classList.add("active");
+        }
+    });
+</script>
+
+</body>
+</html>

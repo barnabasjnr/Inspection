@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Section H - Declaration and Consent</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <div class="container header-content">
+
+        <img
+            src="ucc-logo.png"
+            alt="University of Cape Coast Logo"
+            class="ucc-logo"
+        >
+
+        <div class="header-text">
+            <p>
+                Department of Data Science and Economic Policy
+                 <br><small>Centre for Data Archiving,Management,
+                    Analysis and Advocacy-(C-DAMAA)</small>
+            </p>
+        </div>
+        
+
+    </div>
+
+    
+
+</header>
+
+
+<main class="container">
+
+
+    <!-- SECTION HEADER -->
+
+    <div class="application-header">
+
+        <span>SECTION F</span>
+
+        <h2>
+            DECLARATION, CONSENT AND SIGNATURE
+        </h2>
+
+        <p>
+            Please read the declaration carefully before signing.
+        </p>
+
+    </div>
+
+
+    <!-- PROGRESS -->
+
+    <div class="progress-wrapper">
+
+        <div class="progress-label">
+
+            <span>Application Progress</span>
+
+            <span>Section F</span>
+
+        </div>
+
+        <div class="progress">
+
+            <div
+                class="progress-bar"
+                style="width: 85%;"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DECLARATION -->
+
+    <form
+        class="form-container"
+        action="review.html"
+        method="get"
+        id="sectionHForm"
+    >
+
+
+        <div class="declaration-box">
+
+            <h2>
+                Applicant Declaration
+            </h2>
+
+
+            <p>
+                I declare that the information given in this application, 
+                including the summary of my research in Section C, 
+                is my own work and is true and complete to the best of my knowledge. 
+                I understand that any false or misleading statement may lead to the withdrawal 
+                of my admission or the cancellation of my certificate.
+            </p>
+
+
+            <p>
+                I undertake to attend all five days and the four virtual clinics, 
+                to complete the practical portfolio, to observe the rules and regulations
+                of the University of Cape Coast, and to treat all data, materials and participant 
+                information encountered during the programme as confidential.
+            </p>
+
+
+            <br>
+            <p>
+                I accept the fee, refund and cancellation terms in Section E.
+            </p>
+
+
+        </div>
+
+
+        <!-- CONSENT -->
+
+        <div class="commitment-section">
+
+            <h3>
+                Declaration and Consent
+            </h3>
+
+
+            <label class="commitment-item">
+
+                <input
+                    type="checkbox"
+                    name="informationDeclaration"
+                    value="accepted"
+                    required
+                >
+
+                <span>
+
+                    I consent to the Department processing my personal data for admission, 
+                    registration, communication, certification and programme evaluation, 
+                    in line with the Data Protection Act, 2012 (Act 843).
+                    
+                </span>
+
+            </label>
+
+
+            <label class="commitment-item">
+
+                <input
+                    type="checkbox"
+                    name="programmeRequirements"
+                    value="accepted"
+                    required
+                >
+
+                <span>
+
+                   I consent to my anonymised research-data profile being 
+                   used to plan track content and practice materials.
+
+                </span>
+
+            </label>
+
+
+            <label class="commitment-item">
+
+                <input
+                    type="checkbox"
+                    name="dataConsent"
+                    value="accepted"
+                    required
+                >
+
+                <span>
+
+                    Optional — I consent to photographs, audio and video 
+                    recordings taken during the programme being used by 
+                    the Department for reporting and promotional purposes.
+
+                </span>
+
+            </label>
+
+        </div>
+
+
+        <!-- SIGNATURE -->
+
+        <div class="signature-section">
+
+            <h2>
+                Applicant Signature
+            </h2>
+
+
+            <div class="form-group">
+
+                <label for="applicantSignature">
+
+                    Full Name / Electronic Signature
+
+                    <span class="required">*</span>
+
+                </label>
+
+                <input
+                    type="text"
+                    id="applicantSignature"
+                    name="applicantSignature"
+                    required
+                    placeholder="Enter your full name"
+                >
+
+            </div>
+
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+                    <label for="signatureDate">
+
+                        Date
+
+                        <span class="required">*</span>
+
+                    </label>
+
+                    <input
+                        type="date"
+                        id="signatureDate"
+                        name="signatureDate"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="applicantPlace">
+
+                        Place
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="applicantPlace"
+                        name="applicantPlace"
+                        placeholder="Cape Coast"
+                    >
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- FINAL CONFIRMATION -->
+
+        <div class="info-box">
+
+            <strong>
+                Before continuing
+            </strong>
+
+            <p>
+                Make sure your name is entered exactly as you
+                would like it to appear on your application record.
+            </p>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="form-navigation">
+
+            <a
+                href="section-e.html"
+                class="btn btn-secondary"
+            >
+                ← Section E
+            </a>
+
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Review Application
+            </button>
+
+        </div>
+
+    </form>
+
+</main>
+
+
+<footer>
+
+    <div class="container">
+
+        UNIVERSITY OF CAPE COAST
+
+    </div>
+
+</footer>
+
+
+<script>
+
+    /*
+     * Automatically set today's date.
+     * The applicant can still change it if necessary.
+     */
+
+    const dateField =
+        document.getElementById("signatureDate");
+
+    if (!dateField.value) {
+
+        const today = new Date();
+
+        const year =
+            today.getFullYear();
+
+        const month =
+            String(
+                today.getMonth() + 1
+            ).padStart(2, "0");
+
+        const day =
+            String(
+                today.getDate()
+            ).padStart(2, "0");
+
+        dateField.value =
+            `${year}-${month}-${day}`;
+    }
+
+
+    /*
+     * Confirm all declaration checkboxes.
+     */
+
+    const form =
+        document.getElementById("sectionHForm");
+
+
+    form.addEventListener(
+        "submit",
+        function(event) {
+
+            const requiredCheckboxes =
+                form.querySelectorAll(
+                    'input[type="checkbox"][required]'
+                );
+
+
+            let allChecked = true;
+
+
+            requiredCheckboxes.forEach(
+                function(checkbox) {
+
+                    if (!checkbox.checked) {
+
+                        allChecked = false;
+
+                    }
+
+                }
+            );
+
+
+            if (!allChecked) {
+
+                event.preventDefault();
+
+                alert(
+                    "Please accept all declaration and consent statements before continuing."
+                );
+
+            }
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>

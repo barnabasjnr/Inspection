@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Section E - Fee, Sponsorship and Payment</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <div class="container header-content">
+
+        <img
+            src="ucc-logo.png"
+            alt="University of Cape Coast Logo"
+            class="ucc-logo"
+        >
+
+        <div class="header-text">
+            <p>
+                Department of Data Science and Economic Policy
+                 <br><small>Centre for Data Archiving,Management,
+                    Analysis and Advocacy-(C-DAMAA)</small>
+            </p>
+        </div>
+        
+
+    </div>
+
+    
+
+</header>
+
+
+<main class="container">
+
+    <!-- SECTION HEADER -->
+
+    <div class="application-header">
+
+        <span>SECTION E</span>
+
+        <h2>
+            FEE, SPONSORSHIP AND PAYMENT
+        </h2>
+
+        <p>
+            Complete your payment and sponsorship information.
+        </p>
+
+    </div>
+
+
+    <!-- PROGRESS -->
+
+    <div class="progress-wrapper">
+
+        <div class="progress-label">
+
+            <span>Application Progress</span>
+
+            <span>Section E</span>
+
+        </div>
+
+        <div class="progress">
+
+            <div
+                class="progress-bar"
+                style="width: 80%;"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FEE -->
+
+    <div class="fee-card">
+
+        <span class="fee-label">
+            Programme Fee
+        </span>
+
+        <h2>
+            GH¢1,200
+        </h2>
+
+    </div>
+
+
+    <!-- WHAT FEE COVERS -->
+
+    <div class="info-box">
+
+        <h3>
+            What the Fee Covers
+        </h3>
+
+        <ul>
+
+            <li>
+                Tuition
+            </li>
+
+            <li>
+                Meals and water for five days
+            </li>
+
+            <li>
+                All laboratory sessions
+            </li>
+
+            <li>
+                Electronic training handbook
+            </li>
+
+            <li>
+                Exercise sets, templates and checklists
+            </li>
+
+            <li>
+                Certification
+            </li>
+
+            <li>
+                Four post-training virtual clinics
+            </li>
+
+        </ul>
+
+        <p>
+            <strong>
+                The fee does not cover travel or accommodation.
+            </strong>
+        </p>
+
+    </div>
+
+
+    <!-- FORM -->
+
+    <form
+        class="form-container"
+        action="section-f.html"
+        method="get"
+        id="sectionGForm"
+    >
+
+
+        <!-- G1 -->
+
+        <h2>
+            E1. Who is paying?
+        </h2>
+
+        <div class="radio-group">
+
+
+            <label class="radio-item">
+
+                <input
+                    type="radio"
+                    name="payer"
+                    value="Self-funded"
+                    required
+                >
+
+                Self-funded
+
+            </label>
+
+
+            <label class="radio-item">
+
+                <input
+                    type="radio"
+                    name="payer"
+                    value="Departmental or faculty sponsorship"
+                >
+
+                Departmental or faculty sponsorship
+
+            </label>
+
+
+            <label class="radio-item">
+
+                <input
+                    type="radio"
+                    name="payer"
+                    value="Research grant or project"
+                >
+
+                Research grant or project
+
+            </label>
+
+
+            <label class="radio-item">
+
+                <input
+                    type="radio"
+                    name="payer"
+                    value="Scholarship or bursary"
+                >
+
+                Scholarship or bursary
+
+            </label>
+
+
+            <label class="radio-item">
+
+                <input
+                    type="radio"
+                    name="payer"
+                    value="Employer"
+                >
+
+                Employer
+
+            </label>
+
+
+            <label class="radio-item">
+
+                <input
+                    type="radio"
+                    name="payer"
+                    value="Other"
+                >
+
+                Other
+
+            </label>
+
+        </div>
+
+
+        <!-- OTHER PAYER -->
+
+        <div
+            class="form-group"
+            id="otherPayerGroup"
+            style="display: none;"
+        >
+
+            <label for="otherPayer">
+
+                If other, please specify
+
+            </label>
+
+            <input
+                type="text"
+                id="otherPayer"
+                name="otherPayer"
+            >
+
+        </div>
+
+
+        <!-- SPONSOR -->
+
+        <div class="form-group">
+
+            <label for="sponsorName">
+
+                If sponsored — name of sponsor,
+                grant or project
+
+            </label>
+
+            <input
+                type="text"
+                id="sponsorName"
+                name="sponsorName"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="sponsorContact">
+
+                Sponsor contact person
+
+            </label>
+
+            <input
+                type="text"
+                id="sponsorContact"
+                name="sponsorContact"
+            >
+
+        </div>
+
+
+        <!-- PAYMENT METHOD -->
+
+        <h2>
+            Payment Method
+        </h2>
+
+        <div class="radio-group">
+
+
+            <label class="radio-item">
+
+                <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="Bank transfer"
+                    required
+                >
+
+                Bank transfer
+
+            </label>
+
+
+            <label class="radio-item">
+
+                <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="Bank deposit"
+                >
+
+                Bank deposit
+
+            </label>
+           
+            <label class="radio-item">
+
+                <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="Institutional cheque"
+                >
+
+                Institutional cheque
+
+            </label>
+
+
+            <label class="radio-item">
+
+                <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="Online"
+                >
+
+                Online
+
+            </label>
+
+        </div>
+
+
+        <!-- PAYMENT REFERENCE -->
+
+        <div class="form-group">
+
+            <label for="paymentReference">
+
+                Payment reference / teller number
+                <span class="optional">
+                    (attach evidence)
+                </span>
+
+            </label>
+
+            <input
+                type="text"
+                id="paymentReference"
+                name="paymentReference"
+            >
+
+        </div>
+
+
+        <!-- DATE -->
+
+        <div class="form-group">
+
+            <label for="paymentDate">
+
+                Date of payment
+
+            </label>
+
+            <input
+                type="date"
+                id="paymentDate"
+                name="paymentDate"
+            >
+
+        </div>
+
+
+        <!-- WAIVER -->
+
+        <div class="form-group">
+
+            <label>
+
+                Are you applying for a fee waiver
+                or instalment plan?
+
+            </label>
+
+
+            <div class="radio-group">
+
+                <label class="radio-item">
+
+                    <input
+                        type="radio"
+                        name="feeWaiver"
+                        value="Yes"
+                    >
+
+                    Yes — attach a written request
+
+                </label>
+
+
+                <label class="radio-item">
+
+                    <input
+                        type="radio"
+                        name="feeWaiver"
+                        value="No"
+                    >
+
+                    No
+
+                </label>
+
+            </div>
+
+        </div>
+
+
+        <!-- PAYMENT ACCOUNT INFORMATION -->
+<!-- PAYMENT ACCOUNT INFORMATION -->
+
+<div class="info-box">
+
+    <h3>
+        Payment Details
+    </h3>
+
+    <div class="payment-details">
+
+        <div class="form-group">
+
+            <label for="accountName">
+                Account name
+            </label>
+
+            <input
+                type="text"
+                id="accountName"
+                name="accountName"
+                placeholder="Enter account name"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="bankBranch">
+                Bank and branch
+            </label>
+
+            <input
+                type="text"
+                id="bankBranch"
+                name="bankBranch"
+                placeholder="Enter bank and branch"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="accountNumber">
+                Account number
+            </label>
+
+            <input
+                type="text"
+                id="accountNumber"
+                name="accountNumber"
+                placeholder="Enter account number"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="mobileMoney">
+                Mobile money (name and number)
+            </label>
+
+            <input
+                type="text"
+                id="mobileMoney"
+                name="mobileMoney"
+                placeholder="Enter mobile money name and number"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="paymentNarration">
+                Payment narration
+            </label>
+
+            <input
+                type="text"
+                id="paymentNarration"
+                name="paymentNarration"
+                placeholder="SUMMER SCHOOL + your surname"
+            >
+
+            <small>
+                Example: SUMMER SCHOOL MENSAH
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+        
+
+        <!-- REFUND TERMS -->
+
+        <div class="terms-box">
+
+            <h3>
+                Refund and Cancellation
+            </h3>
+
+
+            <ol>
+
+                <li>
+                    A place is confirmed only on receipt of full
+                    payment, or of an official commitment letter
+                    from a sponsor, by the stated deadline.
+                </li>
+
+
+                <li>
+                    Withdrawal in writing more than fourteen
+                    (14) days before the first day receives a
+                    90% refund.
+                </li>
+
+
+                <li>
+                    Withdrawal between seven (7) and fourteen
+                    (14) days receives a 50% refund.
+                </li>
+
+
+                <li>
+                    Withdrawal less than seven (7) days before
+                    the programme, or non-attendance, receives
+                    no refund, but the fee may be transferred
+                    once to the next cohort.
+                </li>
+
+
+                <li>
+                    The Department may postpone or cancel a
+                    cohort that does not attract the minimum
+                    enrolment. Applicants then receive a full
+                    refund or a transfer, at their choice.
+                </li>
+
+            </ol>
+
+        </div>
+
+
+        <!-- ACCEPTANCE -->
+
+        <div class="commitment-section">
+
+            <label class="commitment-item">
+
+                <input
+                    type="checkbox"
+                    name="feeTermsAccepted"
+                    value="accepted"
+                    required
+                >
+
+                <span>
+
+                    I have read and understood the fee,
+                    refund and cancellation terms.
+
+                </span>
+
+            </label>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="form-navigation">
+
+            <a
+                href="section-d6.html"
+                class="btn btn-secondary"
+            >
+                ← Section D
+            </a>
+
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Accept & Continue to Section F →
+            </button>
+
+        </div>
+
+    </form>
+
+</main>
+
+
+<footer>
+
+    <div class="container">
+
+        UNIVERSITY OF CAPE COAST
+
+    </div>
+
+</footer>
+
+
+<script>
+
+    const payerOptions =
+        document.querySelectorAll(
+            'input[name="payer"]'
+        );
+
+    const otherPayerGroup =
+        document.getElementById(
+            "otherPayerGroup"
+        );
+
+    const otherPayerInput =
+        document.getElementById(
+            "otherPayer"
+        );
+
+
+    payerOptions.forEach(function(option) {
+
+        option.addEventListener("change", function() {
+
+            if (this.value === "Other") {
+
+                otherPayerGroup.style.display = "block";
+
+                otherPayerInput.required = true;
+
+            } else {
+
+                otherPayerGroup.style.display = "none";
+
+                otherPayerInput.required = false;
+
+                otherPayerInput.value = "";
+
+            }
+
+        });
+
+    });
+
+</script>
+
+
+</body>
+
+</html>

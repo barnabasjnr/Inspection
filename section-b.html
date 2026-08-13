@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Section B - Stage of Your Research</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* ==============================
+           SECTION B RADIO BUTTONS
+           ============================== */
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 15px;
+        }
+
+        .radio-item {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+            cursor: pointer;
+            width: fit-content;
+            line-height: 1.5;
+        }
+
+        .radio-item input[type="radio"] {
+            appearance: auto;
+            -webkit-appearance: radio;
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            padding: 0;
+            flex: 0 0 auto;
+            cursor: pointer;
+        }
+
+        .radio-item span {
+            display: inline-block;
+        }
+
+        /* ==============================
+           FORM SECTIONS
+           ============================== */
+
+        .form-section {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .form-section:last-of-type {
+            border-bottom: none;
+        }
+
+        .form-section h2 {
+            margin-bottom: 10px;
+        }
+
+        .section-description {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* ==============================
+           FORM GROUPS
+           ============================== */
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input[type="date"] {
+            width: 100%;
+            max-width: 450px;
+            padding: 12px;
+            box-sizing: border-box;
+        }
+
+        /* ==============================
+           NAVIGATION
+           ============================== */
+
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        /* ==============================
+           MOBILE
+           ============================== */
+
+        @media (max-width: 600px) {
+
+            .form-navigation {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .form-navigation .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header class="site-header">
+
+    <div class="container header-content">
+
+        <img
+            src="../ucc-logo.png"
+            alt="University of Cape Coast Logo"
+            class="ucc-logo"
+        >
+
+        <div class="header-text">
+            <p>
+                Department of Data Science and Economic Policy
+                 <br><small>Centre for Data Archiving,Management,
+                    Analysis and Advocacy-(C-DAMAA)</small>
+            </p>
+        </div>
+        
+
+    </div>
+
+    
+
+</header>
+
+
+
+<main class="container">
+
+
+    <!-- ==============================
+         SECTION HEADER
+         ============================== -->
+
+    <div class="application-header">
+
+        <span>
+            SECTION B
+        </span>
+
+        <h2>
+            STAGE OF YOUR RESEARCH
+        </h2>
+
+        <p>
+            Tick the one description that best fits where you are now.
+        </p>
+
+    </div>
+
+
+
+    <!-- ==============================
+         FORM
+         ============================== -->
+
+    <form
+        class="form-container"
+        id="sectionBForm"
+    >
+
+
+        <!-- ==============================
+             B1 - CURRENT STAGE
+             ============================== -->
+
+        <section class="form-section">
+
+            <h2>
+                Current Stage of Research
+            </h2>
+
+
+            <div class="radio-group">
+
+
+                <label class="radio-item">
+
+                    <input
+                        type="radio"
+                        name="researchStage"
+                        value="Topic selection or concept note"
+                        required
+                    >
+
+                    <span>
+                        Topic selection or concept note
+                    </span>
+
+                </label>
+             
+
+                <label class="radio-item">
+
+                    <input
+                        type="radio"
+                        name="researchStage"
+                        value="Proposal defended or approved"
+                    >
+
+                    <span>
+                        Proposal defended or approved
+                    </span>
+
+                </label>
+
+
+
+                <label class="radio-item">
+
+                    <input
+                        type="radio"
+                        name="researchStage"
+                        value="Awaiting ethical clearance"
+                    >
+
+                    <span>
+                        Awaiting ethical clearance
+                    </span>
+
+                </label>
+
+
+
+                <label class="radio-item">
+
+                    <input
+                        type="radio"
+                        name="researchStage"
+                        value="Instrument design"
+                    >
+
+                    <span>
+                        Instrument design
+                    </span>
+
+                </label>
+
+
+
+                <label class="radio-item">
+
+                    <input
+                        type="radio"
+                        name="researchStage"
+                        value="Fieldwork or data collection under way"
+                    >
+
+                    <span>
+                        Fieldwork or data collection under way
+                    </span>
+
+                </label>
+
+
+
+                <label class="radio-item">
+
+                    <input
+                        type="radio"
+                        name="researchStage"
+                        value="Data entry, transcription or processing"
+                    >
+
+                    <span>
+                        Data entry, transcription or processing
+                    </span>
+
+                </label>
+
+
+
+                <label class="radio-item">
+
+                    <input
+                        type="radio"
+                        name="researchStage"
+                        value="Analysis"
+                    >
+
+                    <span>
+                        Analysis
+                    </span>
+
+                </label>
+
+
+
+                <label class="radio-item">
+
+                    <input
+                        type="radio"
+                        name="researchStage"
+                        value="Thesis writing"
+                    >
+
+                    <span>
+                        Thesis writing
+                    </span>
+
+                </label>
+
+
+
+                <label class="radio-item">
+
+                    <input
+                        type="radio"
+                        name="researchStage"
+                        value="Awaiting examination"
+                    >
+
+                    <span>
+                        Awaiting examination
+                    </span>
+
+                </label>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==============================
+             EXPECTED DATES
+             ============================== -->
+
+        <section class="form-section">
+
+
+            <div class="form-group">
+
+                <label for="dataCollectionDate">
+
+                    Date you expect to begin
+                    data collection
+
+                </label>
+
+                <input
+                    type="date"
+                    id="dataCollectionDate"
+                    name="dataCollectionDate"
+                >
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="analysisDate">
+
+                    Date you expect to begin analysis
+
+                </label>
+
+                <input
+                    type="date"
+                    id="analysisDate"
+                    name="analysisDate"
+                >
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==============================
+             PROPOSAL APPROVAL
+             ============================== -->
+
+        <section class="form-section">
+
+
+            <h2>
+                Proposal Approval
+            </h2>
+
+
+            <div class="form-group">
+
+
+                <label>
+                    Has your proposal been approved
+                    by the Department?
+                </label>
+
+
+                <div class="radio-group">
+
+
+                    <label class="radio-item">
+
+                        <input
+                            type="radio"
+                            name="proposalApproved"
+                            value="Yes"
+                            required
+                        >
+
+                        <span>
+                            Yes
+                        </span>
+
+                    </label>
+
+
+
+                    <label class="radio-item">
+
+                        <input
+                            type="radio"
+                            name="proposalApproved"
+                            value="No"
+                        >
+
+                        <span>
+                            No
+                        </span>
+
+                    </label>
+
+
+
+                    <label class="radio-item">
+
+                        <input
+                            type="radio"
+                            name="proposalApproved"
+                            value="Pending"
+                        >
+
+                        <span>
+                            Pending
+                        </span>
+
+                    </label>
+
+
+                </div>
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="approvalDate">
+
+                    Date of approval, if approved
+
+                </label>
+
+                <input
+                    type="date"
+                    id="approvalDate"
+                    name="approvalDate"
+                >
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ==============================
+             NAVIGATION
+             ============================== -->
+
+        <div class="form-navigation">
+
+
+            <a
+                href="section-a3.html"
+                class="btn btn-secondary"
+            >
+                ← Section A
+            </a>
+
+
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Save & Continue to Section C →
+            </button>
+
+
+        </div>
+
+
+    </form>
+
+</main>
+
+
+
+<footer>
+
+    <div class="container">
+
+        <p>
+            UNIVERSITY OF CAPE COAST
+        </p>
+
+        <p>
+            Department of Data Science and Economic Policy
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<script>
+
+    /*
+     * ==========================================
+     * SECTION B FORM
+     * ==========================================
+     */
+
+    const form =
+        document.getElementById(
+            "sectionBForm"
+        );
+
+
+    form.addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+
+            /*
+             * Collect all Section B answers.
+             */
+
+            const formData =
+                new FormData(form);
+
+
+            const sectionB = {};
+
+
+            formData.forEach(
+                function(value, key) {
+
+                    sectionB[key] = value;
+
+                }
+            );
+
+
+            /*
+             * Get existing application data.
+             */
+
+            const application =
+                JSON.parse(
+                    localStorage.getItem(
+                        "uccApplication"
+                    )
+                ) || {};
+
+
+            /*
+             * Save Section B.
+             */
+
+            application.sectionB =
+                sectionB;
+
+
+            localStorage.setItem(
+                "uccApplication",
+                JSON.stringify(
+                    application
+                )
+            );
+
+
+            /*
+             * Continue to Section C.
+             */
+
+            window.location.href =
+                "section-c1.html";
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>

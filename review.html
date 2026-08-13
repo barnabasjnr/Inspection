@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Application Review</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <div class="container header-content">
+
+        <img
+            src="ucc-logo.png"
+            alt="University of Cape Coast Logo"
+            class="ucc-logo"
+        >
+
+        <div class="header-text">
+            <p>
+                Department of Data Science and Economic Policy
+                 <br><small>Centre for Data Archiving,Management,
+                    Analysis and Advocacy-(C-DAMAA)</small>
+            </p>
+        </div>
+        
+
+    </div>
+
+    
+
+</header>
+
+
+<main class="container">
+
+    <!-- HEADER -->
+
+    <div class="application-header">
+
+        <span>FINAL REVIEW</span>
+
+        <h2>
+            APPLICATION REVIEW
+        </h2>
+
+        <p>
+            Review the information below before submitting
+            your application.
+        </p>
+
+    </div>
+
+
+    <!-- PROGRESS -->
+
+    <div class="progress-wrapper">
+
+        <div class="progress-label">
+
+            <span>Application Progress</span>
+
+            <span>Final Review</span>
+
+        </div>
+
+        <div class="progress">
+
+            <div
+                class="progress-bar"
+                style="width: 100%;"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- APPLICATION SUMMARY -->
+
+    <div id="reviewContent">
+
+        <!-- JavaScript will insert the information here -->
+
+    </div>
+
+
+    <!-- SUBMISSION -->
+
+    <div class="submission-box">
+
+        <h2>
+            Ready to Submit?
+        </h2>
+
+        <p>
+            Please make sure that all the information shown
+            above is correct before submitting your application.
+        </p>
+
+
+        <div class="form-navigation">
+
+            <a
+            href="section-h.html"
+             class="btn btn-secondary"
+>
+                 ← Back to Section H
+            </a>
+
+
+            <button
+                type="button"
+                class="btn btn-primary"
+                id="submitApplication"
+            >
+                Submit Application
+            </button>
+
+        </div>
+
+    </div>
+
+
+</main>
+
+
+<footer>
+
+    <div class="container">
+
+        UNIVERSITY OF CAPE COAST
+
+    </div>
+
+</footer>
+
+
+<script>
+
+    /*
+     * Get saved application data.
+     */
+
+    const applicationData =
+        JSON.parse(
+            localStorage.getItem("uccApplication")
+        ) || {};
+
+
+    const reviewContent =
+        document.getElementById(
+            "reviewContent"
+        );
+
+
+    /*
+     * Safely display values.
+     */
+
+    function displayValue(value) {
+
+        if (
+            value === undefined ||
+            value === null ||
+            value === ""
+        ) {
+
+            return "Not provided";
+
+        }
+
+        return String(value);
+
+    }
+
+
+    /*
+     * Create a review section.
+     */
+
+    function createSection(
+        title,
+        data
+    ) {
+
+        const section =
+            document.createElement("section");
+
+        section.className =
+            "review-section";
+
+
+        const heading =
+            document.createElement("h2");
+
+        heading.textContent =
+            title;
+
+
+        section.appendChild(
+            heading
+        );
+
+
+        const table =
+            document.createElement("div");
+
+        table.className =
+            "review-table";
+
+
+        Object.entries(data).forEach(
+            function([key, value]) {
+
+                const row =
+                    document.createElement("div");
+
+                row.className =
+                    "review-row";
+
+
+                const label =
+                    document.createElement("strong");
+
+                label.textContent =
+                    formatLabel(key);
+
+
+                const answer =
+                    document.createElement("span");
+
+                answer.textContent =
+                    displayValue(value);
+
+
+                row.appendChild(label);
+
+                row.appendChild(answer);
+
+                table.appendChild(row);
+
+            }
+        );
+
+
+        section.appendChild(table);
+
+        reviewContent.appendChild(section);
+
+    }
+
+
+    /*
+     * Convert field names into readable labels.
+     */
+
+    function formatLabel(key) {
+
+        return key
+            .replace(/([A-Z])/g, " $1")
+            .replace(/_/g, " ")
+            .replace(/^./, function(char) {
+                return char.toUpperCase();
+            });
+
+    }
+
+
+    /*
+     * Display all saved sections.
+     */
+
+    if (
+        Object.keys(applicationData).length === 0
+    ) {
+
+        reviewContent.innerHTML = `
+
+            <div class="warning-box">
+
+                <strong>
+                    No application information found.
+                </strong>
+
+                <p>
+                    Please return to Section A and complete
+                    the application.
+                </p>
+
+                <a
+                    href="section-a1.html"
+                    class="btn btn-primary"
+                >
+                    Start Application
+                </a>
+
+            </div>
+
+        `;
+
+    } else {
+
+
+        /*
+         * Section A
+         */
+
+        if (applicationData.sectionA) {
+
+            createSection(
+                "Section A — Applicant Details",
+                applicationData.sectionA
+            );
+
+        }
+
+
+        /*
+         * Section B
+         */
+
+        if (applicationData.sectionB) {
+
+            createSection(
+                "Section B — Stage of Research",
+                applicationData.sectionB
+            );
+
+        }
+
+
+        /*
+         * Section C
+         */
+
+        if (applicationData.sectionC) {
+
+            createSection(
+                "Section C — Research Summary",
+                applicationData.sectionC
+            );
+
+        }
+
+
+        /*
+         * Section D
+         */
+
+        if (applicationData.sectionD) {
+
+            createSection(
+                "Section D — Training Requirements",
+                applicationData.sectionD
+            );
+
+        }
+
+
+        /*
+         * Section E
+         */
+
+        if (applicationData.sectionE) {
+
+            createSection(
+                "Section E — Pre-Training Tasks",
+                applicationData.sectionE
+            );
+
+        }
+
+
+        /*
+         * Section F
+         */
+
+        if (applicationData.sectionF) {
+
+            createSection(
+                "Section F — Portfolio & Certification",
+                applicationData.sectionF
+            );
+
+        }
+
+
+        /*
+         * Section G
+         */
+
+        if (applicationData.sectionG) {
+
+            createSection(
+                "Section G — Fee & Sponsorship",
+                applicationData.sectionG
+            );
+
+        }
+
+
+        /*
+         * Section H
+         */
+
+        if (applicationData.sectionH) {
+
+            createSection(
+                "Section H — Declaration & Consent",
+                applicationData.sectionH
+            );
+
+        }
+
+
+        /*
+         * Supervisor
+         */
+
+        if (applicationData.supervisor) {
+
+            createSection(
+                "Supervisor Endorsement",
+                applicationData.supervisor
+            );
+
+        }
+
+
+        /*
+         * Section I
+         */
+
+        if (applicationData.sectionI) {
+
+            createSection(
+                "Section I — Checklist & Submission",
+                applicationData.sectionI
+            );
+
+        }
+
+    }
+
+
+    /*
+     * Final submission button.
+     */
+
+    document
+        .getElementById("submitApplication")
+        .addEventListener(
+            "click",
+            function() {
+
+                const confirmed =
+                    confirm(
+                        "Are you sure you want to submit your application?"
+                    );
+
+
+                if (!confirmed) {
+
+                    return;
+
+                }
+
+
+                /*
+                 * Mark application as submitted.
+                 */
+
+                applicationData.status =
+                    "submitted";
+
+
+                applicationData.submittedAt =
+                    new Date().toISOString();
+
+
+                localStorage.setItem(
+                    "uccApplication",
+                    JSON.stringify(
+                        applicationData
+                    )
+                );
+
+
+                alert(
+                    "Your application has been submitted successfully."
+                );
+
+
+                /*
+                 * Change this later to the
+                 * real confirmation page/backend.
+                 */
+
+                window.location.href =
+                    "success.html";
+
+            }
+        );
+
+</script>
+
+
+</body>
+
+</html>
+

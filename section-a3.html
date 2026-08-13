@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>A3 - Supervision</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+<header class="site-header">
+
+    <div class="container header-content">
+
+        <img
+            src="../ucc-logo.png"
+            alt="University of Cape Coast Logo"
+            class="ucc-logo"
+        >
+
+        <div class="header-text">
+            <p>
+                Department of Data Science and Economic Policy
+                 <br><small>Centre for Data Archiving,Management,Analysis 
+                    and Advocacy-(C-DAMAA)</small>
+            </p>
+        </div>
+
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <div class="application-header">
+
+        <span>SECTION A</span>
+
+        <h2>APPLICANT DETAILS</h2>
+
+        <p>
+            Supervision information
+        </p>
+
+    </div>
+
+
+    <nav class="section-progress" aria-label="Section A navigation">
+
+    <a href="section-a1.html" class="progress-step">
+        <span class="progress-label">A1</span>
+        <span class="progress-circle"></span>
+    </a>
+
+    <a href="section-a2.html" class="progress-step">
+        <span class="progress-label">A2</span>
+        <span class="progress-circle"></span>
+    </a>
+
+    <a href="section-a3.html" class="progress-step">
+        <span class="progress-label">A3</span>
+        <span class="progress-circle"></span>
+    </a>
+
+</nav>
+
+
+    <form
+        class="form-container"
+        data-next="section-b.html"
+    >
+
+        <h2>A3. Supervision</h2>
+
+
+        <div class="form-grid">
+
+
+            <div class="form-group full">
+
+                <label for="supervisor">
+                    Principal supervisor — name and title
+                </label>
+
+                <input
+                    type="text"
+                    id="supervisor"
+                    name="supervisor"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="supervisorEmail">
+                    Supervisor e-mail
+                </label>
+
+                <input
+                    type="email"
+                    id="supervisorEmail"
+                    name="supervisorEmail"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="supervisorTelephone">
+                    Supervisor telephone
+                </label>
+
+                <input
+                    type="tel"
+                    id="supervisorTelephone"
+                    name="supervisorTelephone"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="supervisorDepartment">
+                    Supervisor's department
+                </label>
+
+                <input
+                    type="text"
+                    id="supervisorDepartment"
+                    name="supervisorDepartment"
+                    required
+                >
+
+            </div>
+            
+            <div class="form-group full">
+
+                <label for="hod">
+                    Head of Department
+                </label>
+
+                <input
+                    type="text"
+                    id="hod"
+                    name="hod"
+                    required
+                >
+
+            </div>
+
+
+        </div>
+
+
+        <div class="form-navigation">
+
+            <a
+                href="section-a2.html"
+                class="btn btn-secondary"
+            >
+                ← Previous
+            </a>
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Save & Continue to Section B →
+            </button>
+
+        </div>
+
+    </form>
+
+</main>
+
+
+<footer>
+
+    <div class="container">
+        UNIVERSITY OF CAPE COAST
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+<script>
+    const currentPage = window.location.pathname
+        .split("/")
+        .pop()
+        .toLowerCase();
+
+    const progressSteps = document.querySelectorAll(".progress-step");
+
+    progressSteps.forEach(function(step) {
+
+        const linkPage = step
+            .getAttribute("href")
+            .split("/")
+            .pop()
+            .toLowerCase();
+
+        if (linkPage === currentPage) {
+            step.classList.add("active");
+        }
+    });
+</script>
+
+</body>
+
+</html>

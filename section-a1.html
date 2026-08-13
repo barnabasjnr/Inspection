@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A1 - Personal Particulars</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <div class="container header-content">
+
+        <img
+            src="../ucc-logo.png"
+            alt="University of Cape Coast Logo"
+            class="ucc-logo"
+        >
+
+        <div class="header-text">
+            <p>
+                Department of Data Science and Economic Policy
+                 <br><small>Centre for Data Archiving,Management,
+                    Analysis and Advocacy-(C-DAMAA)</small>
+            </p>
+        </div>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <div class="application-header">
+        <span>SECTION A</span>
+        <h2>APPLICANT DETAILS</h2>
+        <p>All fields are required unless marked otherwise.</p>
+    </div>
+
+   <nav class="section-progress" aria-label="Section A navigation">
+
+    <a href="section-a1.html" class="progress-step">
+        <span class="progress-label">A1</span>
+        <span class="progress-circle"></span>
+    </a>
+
+    <a href="section-a2.html" class="progress-step">
+        <span class="progress-label">A2</span>
+        <span class="progress-circle"></span>
+    </a>
+
+    <a href="section-a3.html" class="progress-step">
+        <span class="progress-label">A3</span>
+        <span class="progress-circle"></span>
+    </a>
+
+</nav>
+
+    <form class="form-container" data-next="section-a2.html">
+
+    <h2>A1. Personal Particulars</h2>
+
+    <div class="form-grid">
+
+        <!-- TITLE -->
+        <div class="form-group">
+            <label for="title">Title</label>
+            <select id="title" name="title" required>
+                <option value="">Select</option>
+                <option>Mr</option>
+                <option>Mrs</option>
+                <option>Ms</option>
+                <option>Dr</option>
+                <option>Rev</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+
+        <!-- SEX -->
+        <div class="form-group">
+            <label for="sex">Sex</label>
+            <select id="sex" name="sex" required>
+                <option value="">Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <span class="required">*</span>
+            </select>
+        </div>
+
+
+        <!-- DATE OF BIRTH -->
+        <div class="form-group">
+            <label for="dob">Date of birth</label>
+            <input
+                type="date"
+                id="dob"
+                name="dob"
+                required
+            >
+        </div>
+
+
+        <!-- FIRST NAME -->
+        <div class="form-group">
+            <label for="firstName">
+                First name <span class="required">*</span>
+            </label>
+
+            <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                required
+            >
+        </div>
+
+
+        <!-- LAST NAME -->
+        <div class="form-group">
+            <label for="lastName">
+                Last name <span class="required">*</span>
+            </label>
+
+            <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                required
+            >
+        </div>
+
+
+        <!-- MIDDLE NAME -->
+        <div class="form-group">
+            <label for="middleName">
+                Middle name
+                <span class="optional">(optional)</span>
+            </label>
+
+            <input
+                type="text"
+                id="middleName"
+                name="middleName"
+            >
+        </div>
+
+
+        <!-- MOBILE -->
+        <div class="form-group">
+            <label for="mobile">
+                Mobile telephone
+            </label>
+
+            <input
+                type="tel"
+                id="mobile"
+                name="mobile"
+                required
+            >
+        </div>
+
+
+        <!-- WHATSAPP -->
+        <div class="form-group">
+            <label for="whatsapp">
+                WhatsApp number
+                <span class="optional">(if different)</span>
+            </label>
+
+            <input
+                type="tel"
+                id="whatsapp"
+                name="whatsapp"
+            >
+        </div>
+
+
+        <!-- EMAIL -->
+        <div class="form-group">
+            <label for="email">
+                E-mail address
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                required
+            >
+        </div>
+
+
+        <!-- ALTERNATIVE EMAIL -->
+        <div class="form-group">
+            <label for="alternativeEmail">
+                Alternative e-mail
+                <span class="optional">(optional)</span>
+            </label>
+
+            <input
+                type="email"
+                id="alternativeEmail"
+                name="alternativeEmail"
+            >
+        </div>
+
+
+        <!-- EMERGENCY CONTACT -->
+        <div class="form-group">
+            <label for="emergencyName">
+                Emergency contact — name
+                <span class="required">*</span>
+            </label>
+
+            <input
+                type="text"
+                id="emergencyName"
+                name="emergencyName"
+                required
+            >
+        </div>
+
+
+        <!-- RELATIONSHIP -->
+        <div class="form-group">
+            <label for="relationship">
+                Relationship
+                <span class="required">*</span>
+            </label>
+
+            <input
+                type="text"
+                id="relationship"
+                name="relationship"
+                required
+            >
+        </div>
+
+
+        <!-- EMERGENCY TELEPHONE -->
+        <div class="form-group">
+            <label for="emergencyTelephone">
+                Emergency contact telephone
+                <span class="required">*</span>
+            </label>
+
+            <input
+                type="tel"
+                id="emergencyTelephone"
+                name="emergencyTelephone"
+                required
+            >
+        </div>
+
+
+        <!-- REQUIREMENTS -->
+        <div class="form-group full">
+            <label for="requirements">
+                Accessibility, health or dietary requirements
+                <span class="optional">(optional)</span>
+            </label>
+
+            <textarea
+                id="requirements"
+                name="requirements"
+            ></textarea>
+        </div>
+
+    </div>
+
+
+    <!-- NAVIGATION -->
+    <div class="form-navigation">
+
+        <a
+            href="index.html"
+            class="btn btn-secondary"
+        >
+            ← Back
+        </a>
+
+        <button
+            type="submit"
+            class="btn btn-primary"
+        >
+            Save & Continue →
+        </button>
+
+    </div>
+
+</form>
+
+</main>
+
+<footer>
+    <div class="container">
+        UNIVERSITY OF CAPE COAST
+    </div>
+</footer>
+
+<script src="../script.js"></script>
+<script>
+    const currentPage = window.location.pathname
+        .split("/")
+        .pop()
+        .toLowerCase();
+
+    const progressSteps = document.querySelectorAll(".progress-step");
+
+    progressSteps.forEach(function(step) {
+
+        const linkPage = step
+            .getAttribute("href")
+            .split("/")
+            .pop()
+            .toLowerCase();
+
+        if (linkPage === currentPage) {
+            step.classList.add("active");
+        }
+    });
+</script>
+
+</body>
+</html>
