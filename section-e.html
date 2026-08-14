@@ -663,49 +663,84 @@
     </div>
 
 </footer>
-
-
 <script>
 
-    const payerOptions =
-        document.querySelectorAll(
-            'input[name="payer"]'
-        );
+    /*
+     * ==========================================
+     * SECTION E FORM
+     * ==========================================
+     */
 
-    const otherPayerGroup =
+    const form =
         document.getElementById(
-            "otherPayerGroup"
-        );
-
-    const otherPayerInput =
-        document.getElementById(
-            "otherPayer"
+            "sectionBForm"
         );
 
 
-    payerOptions.forEach(function(option) {
+    form.addEventListener(
+        "submit",
+        function(event) {
 
-        option.addEventListener("change", function() {
+            event.preventDefault();
 
-            if (this.value === "Other") {
 
-                otherPayerGroup.style.display = "block";
+            /*
+             * Collect all Section E answers.
+             */
 
-                otherPayerInput.required = true;
+            const formData =
+                new FormData(form);
 
-            } else {
 
-                otherPayerGroup.style.display = "none";
+            const sectionE = {};
 
-                otherPayerInput.required = false;
 
-                otherPayerInput.value = "";
+            formData.forEach(
+                function(value, key) {
 
-            }
+                    sectionE[key] = value;
 
-        });
+                }
+            );
 
-    });
+
+            /*
+             * Get existing application data.
+             */
+
+            const application =
+                JSON.parse(
+                    localStorage.getItem(
+                        "uccApplication"
+                    )
+                ) || {};
+
+
+            /*
+             * Save Section E.
+             */
+
+            application.sectionE =
+                sectionE;
+
+
+            localStorage.setItem(
+                "uccApplication",
+                JSON.stringify(
+                    application
+                )
+            );
+
+
+            /*
+             * Continue to Section f.
+             */
+
+            window.location.href =
+                "section-f.html";
+
+        }
+    );
 
 </script>
 

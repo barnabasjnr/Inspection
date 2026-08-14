@@ -61,14 +61,38 @@
     </div>
 
 
-    <nav class="section-tabs">
+    <nav class="section-progress" aria-label="Section D navigation">
 
-        <a href="section-d1.html">D1</a>
-        <a href="section-d2.html">D2</a>
-        <a href="section-d3.html">D3</a>
-        <a href="section-d4.html">D4</a>
-        <a href="section-d5.html" class="active">D5</a>
-        <a href="section-d6.html">D6</a>
+        <a href="section-d1.html" class="progress-step">
+            <span class="progress-label">D1</span>
+        <span class="progress-circle"></span>
+        </a>
+
+        <a href="section-d2.html" class="progress-step">
+            <span class="progress-label">D2</span>
+            <span class="progress-circle"></span>
+        </a>
+
+        <a href="section-d3.html" class="progress-step">
+            <span class="progress-label">D3</span>
+            <span class="progress-circle"></span>
+        </a>
+        <span class="progress-circle"></span>
+
+        <a href="section-d4.html" class="progress-step">
+            <span class="progress-label">D4</span>
+            <span class="progress-circle"></span>
+        </a>
+
+        <a href="section-d5.html" class="progress-step">
+            <span class="progress-label">D5</span>
+            <span class="progress-circle"></span>
+        </a>
+
+        <a href="section-d6.html" class="progress-step">
+            <span class="progress-label">D6</span>
+            <span class="progress-circle"></span>
+        </a>
 
     </nav>
 
@@ -143,6 +167,28 @@
     </div>
 
 </footer>
+<script src="script.js"></script>
+<script>
+    const currentPage = window.location.pathname
+        .split("/")
+        .pop()
+        .toLowerCase();
+
+    const progressSteps = document.querySelectorAll(".progress-step");
+
+    progressSteps.forEach(function(step) {
+
+        const linkPage = step
+            .getAttribute("href")
+            .split("/")
+            .pop()
+            .toLowerCase();
+
+        if (linkPage === currentPage) {
+            step.classList.add("active");
+        }
+    });
+</script>
 
 </body>
 

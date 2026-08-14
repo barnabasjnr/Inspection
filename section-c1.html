@@ -45,15 +45,43 @@
         <p>The heart of this application.</p>
     </div>
 
-    <nav class="section-tabs">
+    <nav class="section-progress" aria-label="Section C navigation">
 
-        <a href="section-c1.html" class="active">C1</a>
-        <a href="section-c2.html">C2</a>
-        <a href="section-c3.html">C3</a>
-        <a href="section-c4.html">C4</a>
-        <a href="section-c5.html">C5</a>
-        <a href="section-c6.html">C6</a>
-        <a href="section-c7.html">C7</a>
+        <a href="section-c1.html" class="progress-step">
+            <span class="progress-label">C1</span>
+        <span class="progress-circle"></span>
+        </a>
+
+        <a href="section-c2.html" class="progress-step">
+            <span class="progress-label">C2</span>
+            <span class="progress-circle"></span>
+        </a>
+
+        <a href="section-c3.html" class="progress-step">
+            <span class="progress-label">C3</span>
+            <span class="progress-circle"></span>
+        </a>
+        <span class="progress-circle"></span>
+
+        <a href="section-c4.html" class="progress-step">
+            <span class="progress-label">C4</span>
+            <span class="progress-circle"></span>
+        </a>
+
+        <a href="section-c5.html" class="progress-step">
+            <span class="progress-label">C5</span>
+            <span class="progress-circle"></span>
+        </a>
+
+        <a href="section-c6.html" class="progress-step">
+            <span class="progress-label">C6</span>
+            <span class="progress-circle"></span>
+        </a>
+
+        <a href="section-c7.html" class="progress-step">
+            <span class="progress-label">C7</span>
+            <span class="progress-circle"></span>
+        </a>
 
     </nav>
 
@@ -136,6 +164,27 @@
         UNIVERSITY OF CAPE COAST
     </div>
 </footer>
+<script src="../script.js"></script>
+<script>
+    const currentPage = window.location.pathname
+        .split("/")
+        .pop()
+        .toLowerCase();
 
+    const progressSteps = document.querySelectorAll(".progress-step");
+
+    progressSteps.forEach(function(step) {
+
+        const linkPage = step
+            .getAttribute("href")
+            .split("/")
+            .pop()
+            .toLowerCase();
+
+        if (linkPage === currentPage) {
+            step.classList.add("active");
+        }
+    });
+</script>
 </body>
 </html>
